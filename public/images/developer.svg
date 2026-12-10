@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" fill="none">
+  <!-- Hintergrund -->
+  <rect width="480" height="560" rx="24" fill="#EEF2FF"/>
+
+  <!-- Sprechblase mit Code-Symbol -->
+  <rect x="290" y="44" width="124" height="60" rx="16" fill="#2563EB"/>
+  <path d="M318 104 L310 124 L338 104 Z" fill="#2563EB"/>
+  <text x="352" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="26" font-weight="700" fill="#FFFFFF">&lt;/&gt;</text>
+
+  <!-- Monitor -->
+  <rect x="60" y="140" width="360" height="250" rx="16" fill="#1E293B"/>
+  <rect x="76" y="156" width="328" height="210" rx="8" fill="#0F172A"/>
+  <circle cx="96" cy="176" r="5" fill="#F87171"/>
+  <circle cx="112" cy="176" r="5" fill="#FBBF24"/>
+  <circle cx="128" cy="176" r="5" fill="#34D399"/>
+
+  <!-- Code-Zeilen -->
+  <rect x="96" y="200" width="70" height="8" rx="4" fill="#818CF8"/>
+  <rect x="174" y="200" width="110" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="116" y="222" width="90" height="8" rx="4" fill="#34D399"/>
+  <rect x="214" y="222" width="60" height="8" rx="4" fill="#FBBF24"/>
+  <rect x="116" y="244" width="150" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="136" y="266" width="80" height="8" rx="4" fill="#F472B6"/>
+  <rect x="224" y="266" width="100" height="8" rx="4" fill="#60A5FA"/>
+  <rect x="136" y="288" width="120" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="116" y="310" width="40" height="8" rx="4" fill="#818CF8"/>
+  <rect x="96" y="332" width="24" height="8" rx="4" fill="#818CF8"/>
+  <rect x="128" y="330" width="4" height="12" rx="2" fill="#F8FAFC"/>
+
+  <!-- Standfuß -->
+  <rect x="222" y="390" width="36" height="44" fill="#334155"/>
+  <rect x="172" y="430" width="136" height="12" rx="6" fill="#334155"/>
+
+  <!-- Tisch -->
+  <rect x="28" y="442" width="424" height="12" rx="6" fill="#CBD5E1"/>
+
+  <!-- Pflanze -->
+  <ellipse cx="84" cy="378" rx="12" ry="26" transform="rotate(-25 84 378)" fill="#22C55E"/>
+  <ellipse cx="110" cy="374" rx="12" ry="28" transform="rotate(20 110 374)" fill="#16A34A"/>
+  <ellipse cx="97" cy="366" rx="10" ry="30" fill="#4ADE80"/>
+  <rect x="74" y="400" width="46" height="42" rx="8" fill="#94A3B8"/>
+
+  <!-- Kaffeetasse -->
+  <path d="M398 404 h10 a12 12 0 0 1 0 24 h-10" stroke="#2563EB" stroke-width="6" fill="none"/>
+  <rect x="356" y="396" width="44" height="46" rx="8" fill="#2563EB"/>
+  <path d="M368 384 q6 -8 0 -16 M384 384 q6 -8 0 -16" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>
