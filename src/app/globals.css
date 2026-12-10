@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Design-Tokens: als Tailwind-Klassen nutzbar, z. B. bg-brand, text-brand */
+@theme inline {
+  --color-brand: #1d4ed8;
+  --color-brand-hover: #1e40af;
+  --font-sans: var(--font-geist-sans);
+}
