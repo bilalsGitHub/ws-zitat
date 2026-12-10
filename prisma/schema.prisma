@@ -1,0 +1,19 @@
+// Prisma-Schema der Anwendung.
+// Dokumentation: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// Die Verbindungs-URL wird in prisma.config.ts aus DATABASE_URL gelesen.
+datasource db {
+  provider = "sqlite"
+}
+
+/// Besucherzähler der Startseite.
+/// Es gibt genau eine Zeile (id = 1), deren Wert bei jedem Seitenaufruf atomar erhöht wird.
+model VisitorCounter {
+  id    Int @id
+  count Int @default(0)
+}
