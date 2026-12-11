@@ -1,101 +1,61 @@
-# W&S Probeaufgabe – Zufälliges Dev-Zitat mit Besucherzähler
+# W&S Probeaufgabe: Dev-Zitat mit Besucherzähler
 
-Kleine Webseite, die ein zufälliges Chuck-Norris-Zitat aus der Kategorie **„dev“** anzeigt
-([api.chucknorris.io](https://api.chucknorris.io/)) und die Besucher zählt.
+Die Seite holt bei jedem Aufruf ein zufälliges Chuck-Norris-Zitat aus der Kategorie „dev“ von
+[api.chucknorris.io](https://api.chucknorris.io/) und zählt mit, wie oft sie aufgerufen wurde.
+Über einen Button lässt sich ein neues Zitat laden.
 
-- **Header:** W&S-Logo
-- **Inhalt:** Bild und Zitat; per Button lässt sich ein neues Zitat laden
-- **Footer:** Anzahl der Besucher (jeder Seitenaufruf zählt)
+Gebaut habe ich das mit Next.js 16 (App Router, TypeScript) und Tailwind CSS 4. Der Zähler liegt
+in einer SQLite-Datenbank, angesprochen über Prisma 7. Getestet wird mit Vitest.
 
-## Tech-Stack
+![Startseite mit Zitat und Besucherzähler](docs/screenshot.png)
 
-| Bereich   | Technologie                                 |
-| --------- | ------------------------------------------- |
-| Framework | Next.js 16 (App Router, TypeScript)         |
-| Styling   | Tailwind CSS 4                              |
-| Datenbank | Prisma 7 mit SQLite (`better-sqlite3`-Adapter) |
-| Tests     | Vitest                                      |
+## Starten
 
-## Voraussetzungen
-
-- Node.js 22.12 oder neuer
-- npm
-
-## Setup
+Man braucht Node.js 22.12 oder neuer.
 
 ```bash
-npm install                # installiert Abhängigkeiten und generiert den Prisma Client
-cp .env.example .env       # Umgebungsvariablen anlegen (Windows: copy .env.example .env)
-npm run db:migrate         # legt die SQLite-Datenbank an (dev.db)
-npm run dev                # http://localhost:3000
+npm install
+cp .env.example .env      # unter Windows: copy .env.example .env
+npm run db:migrate
+npm run dev
 ```
 
-## Scripts
+Danach läuft die Seite unter http://localhost:3000. Außerdem gibt es `npm test`, `npm run lint`,
+`npm run typecheck` und `npm run build`.
 
-| Befehl               | Zweck                                        |
-| -------------------- | -------------------------------------------- |
-| `npm run dev`        | Entwicklungsserver                           |
-| `npm run build`      | Produktions-Build                            |
-| `npm run start`      | Produktions-Server (nach `build`)            |
-| `npm run lint`       | ESLint                                       |
-| `npm run typecheck`  | TypeScript-Prüfung                           |
-| `npm test`           | Unit-Tests (Vitest)                          |
-| `npm run db:migrate` | Wendet die Prisma-Migrationen an             |
+## Wo was liegt
 
-## Projektstruktur
+- `src/lib/quotes.ts` holt das Zitat von der API, mit Timeout und Prüfung der Antwort.
+- `src/lib/visitors.ts` zählt den Besucher hoch.
+- `src/app/api/quote/route.ts` ist die Route hinter dem Button „Neues Zitat“.
+- `src/components/` enthält Header, Footer und den Zitatbereich.
 
-```
-prisma/
-  schema.prisma          Datenmodell (VisitorCounter)
-  migrations/            Datenbank-Migrationen
-prisma.config.ts         Prisma-Konfiguration (Schema-Pfad, DATABASE_URL)
-vitest.config.mts        Test-Konfiguration
-public/images/           Logo und Illustration
-src/
-  app/
-    layout.tsx           Root-Layout (Sprache, Schrift, Hintergrund)
-    icon.svg             Favicon (W&S-Logo)
-    page.tsx             Startseite: Header, Inhalt, Footer
-    globals.css          Tailwind und Design-Tokens
-    api/quote/route.ts   GET /api/quote – liefert ein neues Zitat
-  components/
-    Header.tsx           Seitenkopf mit Logo
-    QuoteSection.tsx     Lädt das erste Zitat auf dem Server
-    QuoteCard.tsx        Zitat und Button „Neues Zitat“ (Client)
-    QuoteLoading.tsx     Ladeanzeige (drehender Kreis) für das Zitat
-    Footer.tsx           Seitenfuß mit Besucherzähler
-  lib/
-    quotes.ts            Zugriff auf die Chuck-Norris-API inkl. Prüfung der Antwort
-    quotes.test.ts       Tests: gültige Antwort, Fehlerstatus, falsches Format, Netzwerkfehler
-    visitors.ts          Besucherzähler (atomares Hochzählen)
-    minDuration.ts       Mindestdauer der Ladeanzeige (1 Sekunde)
-    minDuration.test.ts  Tests der Mindestdauer
-    prisma.ts            Gemeinsame PrismaClient-Instanz
-```
+Die Tests liegen direkt neben dem Code (`*.test.ts`).
 
-## Architekturentscheidungen
+## Entscheidungen
 
-- **Erstes Zitat serverseitig:** Das Zitat wird auf dem Server geladen und direkt ins HTML
-  gestreamt, die Seite funktioniert also auch ohne JavaScript.
-- **Neues Zitat über eine eigene API-Route:** Der Button ruft `/api/quote` auf, nicht die
-  externe API direkt. Der Zugriff auf die externe API (Timeout, Prüfung der Antwort,
-  Fehlerbehandlung) liegt damit an einer einzigen Stelle: `src/lib/quotes.ts`.
-- **Statisch, wo möglich; dynamisch, wo nötig:** Rahmen, Logo und Bild werden beim Build
-  vorgerendert (Next.js Cache Components). Zitat und Besucherzahl werden pro Anfrage geladen
-  und über `<Suspense>` nachgestreamt.
-- **Ladeanzeige mit fester Mindestdauer:** Beim ersten Laden und beim Klick auf „Neues Zitat“
-  erscheint ein drehender Kreis, immer mindestens eine Sekunde lang (`withMinDuration`). So
-  wirkt der Wechsel ruhig und gleichmäßig, auch wenn die API sehr schnell antwortet. Nutzer
-  mit „Bewegung reduzieren“ sehen den Kreis ohne Animation.
-- **Besucherzähler:** Eine einzige Zeile in der Tabelle `VisitorCounter` wird per `upsert`
-  mit `increment` atomar in der Datenbank erhöht. Gleichzeitige Aufrufe gehen nicht verloren.
-- **SQLite:** Die Datenbank braucht weder Server noch Konfiguration. Für den Produktivbetrieb
-  lässt sich der Provider in `schema.prisma` auf z. B. PostgreSQL umstellen.
-- **Fehlerfälle:** Ist die externe API nicht erreichbar, bleibt die Seite benutzbar. Es
-  erscheint ein Hinweis, und der Button lädt erneut. Ein Datenbankfehler blendet nur die
-  Besucherzahl aus.
+Wie die Seite im Detail abläuft, steht in [FUNKTIONSWEISE.md](FUNKTIONSWEISE.md).
 
-## Hinweis zum Logo
+Das erste Zitat lade ich auf dem Server, damit es schon in der Antwort steckt und der Browser es
+nicht erst selbst anfragen muss. Logo und Bild sind für alle gleich und werden beim Build
+vorgerendert, Zitat und Besucherzahl kommen pro Anfrage dazu.
 
-`public/images/ws-logo.svg` ist das W&S-Logo in der schwarzen Variante, übernommen von
-[wus.de](https://www.wus.de/).
+Der Button ruft nicht direkt die Chuck-Norris-API auf, sondern die eigene Route `/api/quote`. So
+wird die externe API nur an einer Stelle angesprochen.
+
+Die Ladeanzeige bleibt mindestens eine Sekunde stehen, weil sie sonst nur kurz flackert. Das
+kostet beim Laden bis zu einer Sekunde, ist mir aber lieber als ein unruhiges Bild.
+
+Der Zähler wird mit einem einzigen `upsert` direkt in der Datenbank erhöht. Kommen zwei Leute
+gleichzeitig, geht keiner verloren.
+
+SQLite habe ich genommen, weil es ohne Server und ohne Einrichtung läuft. Für einen echten Betrieb
+würde ich auf PostgreSQL wechseln. Dafür müsste man den Provider in `schema.prisma` und den
+Adapter in `src/lib/prisma.ts` ändern und die Migrationen neu erzeugen.
+
+Fällt die API aus, erscheint ein Hinweis und man kann es erneut versuchen. Hat die Datenbank ein
+Problem, steht im Footer „nicht verfügbar“, der Rest der Seite läuft weiter.
+
+## Logo
+
+`public/images/ws-logo.svg` ist das W&S-Logo von [wus.de](https://www.wus.de/).
