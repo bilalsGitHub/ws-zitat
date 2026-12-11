@@ -4,7 +4,7 @@ const RANDOM_DEV_QUOTE_URL = "https://api.chucknorris.io/jokes/random?category=d
 /** Maximale Wartezeit auf die externe API in Millisekunden. */
 const REQUEST_TIMEOUT_MS = 5000;
 
-/** Ein Zitat, reduziert auf die Felder, die die Anwendung benötigt. */
+// Von der API-Antwort brauchen wir nur id und value.
 export type Quote = {
   id: string;
   value: string;
@@ -12,7 +12,6 @@ export type Quote = {
 
 /**
  * Prüft, ob die API-Antwort die erwarteten Felder enthält.
- * Externe Daten werden nicht ungeprüft weitergegeben.
  */
 function isQuote(data: unknown): data is Quote {
   if (typeof data !== "object" || data === null) return false;

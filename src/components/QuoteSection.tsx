@@ -24,7 +24,6 @@ async function InitialQuote() {
   return <QuoteCard initialQuote={quote} />;
 }
 
-/** Zitatbereich mit Ladeanzeige, solange das erste Zitat geladen wird. */
 export default function QuoteSection() {
   return (
     <section aria-labelledby="quote-heading">

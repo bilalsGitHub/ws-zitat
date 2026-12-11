@@ -10,7 +10,6 @@ type QuoteCardProps = {
   initialQuote: Quote | null;
 };
 
-/** Fragt über die eigene API-Route ein neues Zitat ab. */
 async function requestQuote(): Promise<Quote> {
   const response = await fetch("/api/quote", { cache: "no-store" });
   if (!response.ok) throw new Error(`Status ${response.status}`);
@@ -29,7 +28,6 @@ export default function QuoteCard({ initialQuote }: QuoteCardProps) {
     initialQuote ? null : "Zitat konnte nicht geladen werden.",
   );
 
-  /** Lädt ein neues Zitat und zeigt währenddessen die Ladeanzeige. */
   async function loadNewQuote() {
     setIsLoading(true);
     setError(null);

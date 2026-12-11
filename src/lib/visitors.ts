@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma";
 
-/** ID der einzigen Zählerzeile in der Tabelle VisitorCounter. */
 const COUNTER_ID = 1;
 
 /**

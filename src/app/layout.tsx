@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   description: "Zeigt ein zufälliges Chuck-Norris-Zitat aus der Kategorie „dev“ und zählt die Besucher.",
 };
 
-/** Root-Layout: Sprache, Schrift und Seitenhintergrund für alle Seiten. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="de" className={`${geistSans.variable} antialiased`}>

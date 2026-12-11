@@ -18,7 +18,6 @@ function createPrismaClient(): PrismaClient {
 // Die Instanz wird global abgelegt, damit nicht bei jedem Reload eine neue Verbindung entsteht.
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-/** Gemeinsame PrismaClient-Instanz der Anwendung. */
 export const prisma = globalForPrisma.prisma ?? createPrismaClient();
 
 if (process.env.NODE_ENV !== "production") {

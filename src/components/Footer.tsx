@@ -2,7 +2,6 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { registerVisit } from "@/lib/visitors";
 
-/** Formatiert Zahlen im deutschen Format (z. B. 1.234). */
 const numberFormat = new Intl.NumberFormat("de-DE");
 
 /**
@@ -26,7 +25,6 @@ async function VisitorCount() {
   return <strong className="font-semibold text-zinc-900">{numberFormat.format(count)}</strong>;
 }
 
-/** Seitenfuß mit der Besucheranzahl. */
 export default function Footer() {
   return (
     <footer className="mx-6 mb-6 rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 text-center text-sm text-zinc-600 md:mx-12">

@@ -1,6 +1,5 @@
 import Image from "next/image";
 
-/** Seitenkopf mit dem W&S-Logo. */
 export default function Header() {
   return (
     <header className="px-6 pt-6 md:px-12">
